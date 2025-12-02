@@ -12,28 +12,51 @@ struct Instruction{
 
 
 int main(){
+  int password = 0;
   int dial[100];
   for(int i = 0; i < 100; i++){
     dial[i] = i;
     //printf("%d\n", dial[i]);
   }
-  int pointer = 49; //mitten av dial
+  int pointer = 50; //mitten av dial
   FILE *fptr = fopen("input.txt", "r");
   //printf("test");
     
   char letter;
   int value;
 
-    // Format: one letter + integer (e.g., R21, L56)
   while(fscanf(fptr, " %c%d", &letter, &value) == 2) {
-      //printf("Letter: %c\tNumber: %d\n", letter, value);
-  if(letter == "L"){
-      printf("L");
+  struct Instruction inst;
+  inst.amountToTurn = value;
+  inst.direction = letter;
+ 
+  //we check if the direction is Left or Right
+  //L = decrement array, R = increment array
+  if (inst.direction == 'L'){
+      while(inst.amountToTurn > 0){
+        //if the pointer starts a 0 we shouldn't add it to password
+        if (pointer == 0){
+          pointer = 99;
+        }else{
+          pointer--;
+        }
+      inst.amountToTurn--;
+      }
     }
-  else{
-      printf("%c\n", letter);
-     // printf("R");
+    else{
+      while(inst.amountToTurn > 0){ 
+        if (pointer == 99){
+          pointer = 0;
+        } else {
+          pointer++;
+        }
+      inst.amountToTurn--;
+      }
+    }
+    if (pointer == 0){
+      password++;
     }
   }
+  printf("Password: %d", password);
   return 0;
 }
